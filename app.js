@@ -7,6 +7,7 @@
   const CHECKLIST_REVISION = '2026-12-12-routes';
   const selected = () => TRIP.plans.find(p=>p.id===state.activePlan) || TRIP.plans[0];
   const asset = path => window.EMBEDDED_MAPS?.[path] || path;
+  const OVERVIEW = 'assets/maps/四线合一_双子座流星雨交通与机位总图.svg';
   const MAX_PHOTOS = 12;
   const MAX_BACKUP = 40 * 1024 * 1024;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -151,7 +152,7 @@
       if ($('#bundled-source')) {
         html = $('#bundled-source').textContent;
       } else {
-        const imgPaths=TRIP.plans.flatMap(p=>p.images);
+        const imgPaths=[OVERVIEW,...TRIP.plans.flatMap(p=>p.images)];
         const paths=['index.html','styles.css','data.js','app.js',...imgPaths];
         const responses=await Promise.all(paths.map(p=>fetch(new URL(p,location.href))));
         if(responses.some(r=>!r.ok)) throw new Error('文件读取失败，请联网后重试');
@@ -188,6 +189,12 @@
     if (bundled) { try { bundled.textContent = JSON.parse(bundled.textContent); } catch { bundled.remove(); } }
     const requested=new URLSearchParams(location.search).get('plan');
     if(TRIP.plans.some(p=>p.id===requested)) state.activePlan=requested;
+    if (window.EMBEDDED_MAPS?.[OVERVIEW]) {
+      // Opening a data: URL in a new tab is blocked in some browsers; a local SVG blob stays zoomable offline.
+      const bytes=Uint8Array.from(atob(window.EMBEDDED_MAPS[OVERVIEW].split(',')[1]), c=>c.charCodeAt(0));
+      $('#atlas-vector').href=URL.createObjectURL(new Blob([bytes],{type:'image/svg+xml'}));
+      $$('.atlas-online').forEach(a=>a.hidden=true);
+    }
     renderPlan(); renderDay(currentDay);
     $('#plan-picker').addEventListener('click',e=>{
       const b=e.target.closest('[data-plan]');if(!b || b.dataset.plan===selected().id)return;
