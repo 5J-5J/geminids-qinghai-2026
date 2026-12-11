@@ -4,12 +4,14 @@
   const $$ = (q, root = document) => [...root.querySelectorAll(q)];
   const DAYS = ['12', '13', '14', '15'];
   const PLAN_ID = 'geminids-qinghai-2026';
-  const CHECKLIST_REVISION = '2026-12-11-weather';
+  const CHECKLIST_REVISION = '2026-12-12-routes';
+  const selected = () => TRIP.plans.find(p=>p.id===state.activePlan) || TRIP.plans[0];
+  const asset = path => window.EMBEDDED_MAPS?.[path] || path;
   const MAX_PHOTOS = 12;
   const MAX_BACKUP = 40 * 1024 * 1024;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const mapURL = s => `https://www.darkmap.cn/?latitude=${s.lat.toFixed(3)}&longitude=${s.lon.toFixed(3)}&zoom=11`;
-  const emptyState = () => ({version:1, plan:PLAN_ID, checklistRevision:CHECKLIST_REVISION, days:Object.fromEntries(DAYS.map(d => [d, {hotel:'', site:'', notes:'', checks:[false,false,false,false], photos:[]}]))});
+  const emptyState = () => ({version:1, plan:PLAN_ID, activePlan:'north', checklistRevision:CHECKLIST_REVISION, days:Object.fromEntries(DAYS.map(d => [d, {hotel:'', site:'', notes:'', checks:[false,false,false,false], photos:[]}]))});
   let state = emptyState(), db, currentDay = DAYS.includes(location.hash.slice(5)) && location.hash.startsWith('#day-') ? location.hash.slice(5) : '12';
   let saveTimer, toastTimer, saveQueue = Promise.resolve(), lastSaveOK = false, importCandidate;
   const seed = $('#shared-record');
@@ -24,6 +26,7 @@
   function validateState(raw) {
     if (!raw || raw.version !== 1 || raw.plan !== PLAN_ID || !raw.days) throw new Error('这不是本行程的有效记录备份');
     const clean = emptyState();
+    if (TRIP.plans.some(p=>p.id===raw.activePlan)) clean.activePlan=raw.activePlan;
     for (const d of DAYS) {
       const item = raw.days[d];
       if (!item || !Array.isArray(item.checks) || item.checks.length !== 4 || !item.checks.every(v => typeof v === 'boolean') || !Array.isArray(item.photos) || item.photos.length > MAX_PHOTOS) throw new Error('记录格式不完整，请选择原始导出文件');
@@ -32,6 +35,11 @@
         clean.days[d][key] = item[key];
       }
       clean.days[d].checks = raw.checklistRevision === CHECKLIST_REVISION ? item.checks.slice() : [false,false,false,false];
+      clean.days[d].planChecks = {};
+      if (raw.checklistRevision===CHECKLIST_REVISION) for (const p of TRIP.plans) {
+        const mask=item.planChecks?.[p.id];
+        if(Array.isArray(mask) && mask.length===4 && mask.every(v=>typeof v==='boolean')) clean.days[d].planChecks[p.id]=mask.slice();
+      }
       clean.days[d].photos = item.photos.map((photo, i) => {
         if (!photo || typeof photo.src !== 'string' || photo.src.length > 7 * 1024 * 1024 || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(photo.src) || typeof photo.caption !== 'string' || photo.caption.length > 300) throw new Error('备份中的图片格式无效');
         const id = `${d}-${i}`;
@@ -72,14 +80,23 @@
     return saveQueue;
   }
   function scheduleSave() { status('正在保存…'); clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 250); }
-  function siteHTML(id) {
-    const s = TRIP.sites[id];
-    return `<a class="site" href="${mapURL(s)}" target="_blank" rel="noopener noreferrer" aria-label="${s.name}，SQM ${s.sqm.toFixed(2)}，打开天文通"><div><div class="site-name">${s.name}<span>${s.kind}</span></div><p>${s.detail}</p></div><div class="site-value"><b>${s.sqm.toFixed(2)}</b><small>SQM · 波特尔 ${s.bortle} ↗</small></div></a>`;
+  const ext = (label,url) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+  function renderPlan() {
+    const p=selected();
+    $('#plan-picker').innerHTML=TRIP.plans.map((v,i)=>`<button type="button" data-plan="${v.id}" aria-pressed="${v.id===p.id}"><strong>${i+1} · ${esc(v.name)}</strong><small>${esc(v.tag.split('｜')[1])}</small></button>`).join('');
+    $('#which-plan').textContent=p.title;
+    $$('.day-tabs button').forEach((b,i)=>b.querySelector('.day-name').textContent=p.days[i].tab);
+    const captions=['全程交通图','当地公路路线','光污染点位图','贵德天文通原图'];
+    const maps=p.images.map((path,i)=>`<figure><button class="map-thumb" type="button" data-map-path="${esc(path)}" aria-label="放大${esc(p.name+captions[i])}"><img src="${esc(asset(path))}" alt="${esc(p.name+captions[i])}" loading="eager"></button><figcaption>${captions[i]} · 点图放大</figcaption></figure>`).join('');
+    $('#plan-brief').innerHTML=`<div class="plan-facts"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><dl>${[['天气',p.reason],['取舍',p.cost],['出发条件',p.gate],['15 日返京',p.ret]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div><div class="map-head"><h3>路线与光污染</h3><span>${esc(p.transfer)}</span></div><div class="atlas">${maps}</div><p class="map-foot">${esc(p.local)} 暗区图标的是查询坐标，停车和夜间准入须白天确认。</p><div class="action-links">${ext('查实际驾车路线',p.mapURL)}${ext('查县站天气',p.nmc)}${ext('查机位云量',p.cloudSource)}</div>`;
   }
-  function dayHTML(day, print = false) {
-    const d = TRIP.days[day], record = state.days[day];
-    const aside = `<div class="return-panel"><h4>${esc(d.asideTitle)}</h4><p>${esc(d.asideText)}</p>${day === '15' ? '<div class="return-deadlines"><div><b>13:00 前</b><span>到实际还车点，预留验车与摆渡时间</span></div><div><b>14:00—14:30</b><span>到航站楼，17 点多返京</span></div></div>' : ''}</div>`;
-    return `<div class="day-grid"><div class="day-intro"><div><h3>${d.title}</h3><p>${d.subtitle}</p></div><div class="weather">${d.weather}<span>${day === '15' ? '行程时刻是预算，非实际导航' : '日级预报 · 12.11 08:00 批次'}</span></div></div><article class="panel"><div class="panel-title"><h3>路线与时间</h3><small>12 月 ${day} 日</small></div><div class="route"><div class="route-flow">${d.route.map(r => `<span>${r}</span>`).join('')}</div><p>${d.routeNote}</p></div><div class="timeline">${d.timeline.map(t => `<div class="time-row"><time>${t[0]}</time><div><h4>${t[1]}</h4><p>${t[2]}</p></div></div>`).join('')}</div><div class="night-slot"><div><b>${d.night}</b><span>${d.nightLabel}</span></div><p>${d.base}</p></div></article><article class="panel site-panel"><div class="panel-title"><h3>${d.sites.length ? '光污染与候选机位' : '还车与机场'}</h3><small>${d.sites.length ? 'SQM · 越大越暗' : '北京时间'}</small></div>${aside}<div class="site-list">${d.sites.map(siteHTML).join('')}</div>${d.sites.length ? '<div class="site-footer"><div class="mini-scale"><span>城镇亮光</span><span class="scale-line"></span><span>较暗天空</span></div>模型估值，非实测；候选坐标不是已验收机位。主拍优先 SQM ≥21.5。<br><a href="https://www.darkmap.cn/" target="_blank" rel="noopener noreferrer">打开天文通查询更多点位 ↗</a></div>' : ''}</article><div class="day-warning"><b>↳</b><p>${d.note}</p></div>${print ? '' : `<section class="fieldbook" aria-label="12月${day}日随行记录"><div class="field-head"><h3>随行记录</h3><span class="save-status" role="status">${lastSaveOK ? '已保存到本浏览器' : db ? '本浏览器自动保存 · 不上传' : '请导出备份以保留记录'}</span></div><div class="field-grid"><div class="field-form"><label>住宿 / 还车安排<input data-field="hotel" maxlength="300" placeholder="酒店、停车或还车点" value="${esc(record.hotel)}"></label><label>确认的机位<input data-field="site" maxlength="300" placeholder="位置、坐标或地图链接" value="${esc(record.site)}"></label><label class="full">当天备注<textarea data-field="notes" rows="3" maxlength="10000" placeholder="补充路线、天气变化、实拍参数或同行分工…">${esc(record.notes)}</textarea></label></div><div><div class="checklist">${d.checks.map((c,i) => `<label><input type="checkbox" data-check="${i}" ${record.checks[i] ? 'checked' : ''}><span>${c}</span></label>`).join('')}</div><label class="upload-label" for="day-upload">＋ 添加地图截图 / 现场照片<span>本地保存 · 自动压缩</span></label><input class="file-input" id="day-upload" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="选择地图截图或现场照片"><p class="empty-gallery">每张 ≤10MB，每天最多 12 张。支持 JPG / PNG / WebP，可预览、写说明和删除。</p></div></div><div class="gallery">${galleryHTML(day)}</div></section>`}</div>`;
+  function siteHTML(id){
+    const s=TRIP.sites[id];
+    return `<div class="site"><div><b>${esc(s.name)}</b><p>${s.lat.toFixed(3)}°N, ${s.lon.toFixed(3)}°E · ${ext('天文通',mapURL(s))} · ${ext('读数来源',s.src)}</p></div><div class="site-value"><b>${s.sqm.toFixed(2)}</b><small>SQM · 波特尔 ${s.bortle}</small></div></div>`;
+  }
+  function dayHTML(day,print=false){
+    const p=selected(),d=p.days[DAYS.indexOf(day)],record=state.days[day];
+    return `<div class="day-grid"><div class="day-intro"><div><h3>${esc(d.title)}</h3><p>${esc(d.base)} · ${esc(d.night)}</p></div><div class="weather">${esc(d.weather)}<span>北京时间 · 12 月 ${day} 日</span></div></div><article class="panel"><div class="panel-title"><h3>路线与时间</h3></div><div class="route"><div class="route-flow">${d.route.map(r=>`<span>${esc(r)}</span>`).join('')}</div></div><div class="timeline">${d.timeline.map(t=>`<div class="time-row"><time>${esc(t[0])}</time><div><h4>${esc(t[1])}</h4><p>${esc(t[2])}</p></div></div>`).join('')}</div></article><article class="panel site-panel"><div class="panel-title"><h3>${day==='15'?'返京安排':'暗空参考点'}</h3><small>${day==='15'?'周二当天抵达':'SQM 越大越暗'}</small></div>${day==='15'?`<div class="return-panel"><p>${esc(p.ret)}</p></div>`:`<div class="site-list">${p.points.map(siteHTML).join('')}</div><p class="site-footer">地图模型值，非现场实测。${p.id==='local'?'天文通「光污染·2025」。':'Clear Outside 点位估值；天文通供交叉查看，两套模型可能不同。'}</p>`}</article><div class="day-warning"><b>↳</b><p>${esc(d.note)}</p></div>${print ? '' : `<section class="fieldbook" aria-label="12月${day}日随行记录"><div class="field-head"><h3>当天记录</h3><span class="save-status" role="status">${lastSaveOK ? '已保存到本浏览器' : db ? '本浏览器自动保存 · 不上传' : '请导出备份以保留记录'}</span></div><div class="field-grid"><div class="field-form"><label>住宿 / 还车安排<input data-field="hotel" maxlength="300" placeholder="酒店、停车或还车点" value="${esc(record.hotel)}"></label><label>确认的机位<input data-field="site" maxlength="300" placeholder="位置、坐标或地图链接" value="${esc(record.site)}"></label><label class="full">当天备注<textarea data-field="notes" rows="3" maxlength="10000" placeholder="按日期保存，切换方案仍可查看；清单按方案独立勾选">${esc(record.notes)}</textarea></label></div><div><div class="checklist">${d.checks.map((c,i) => `<label><input type="checkbox" data-check="${i}" ${record.planChecks?.[p.id]?.[i] ? 'checked' : ''}><span>${c}</span></label>`).join('')}</div><label class="upload-label" for="day-upload">＋ 添加地图截图 / 现场照片<span>本地保存 · 自动压缩</span></label><input class="file-input" id="day-upload" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="选择地图截图或现场照片"><p class="empty-gallery">每张 ≤10MB，每天最多 12 张。支持 JPG / PNG / WebP，可预览、写说明和删除。</p></div></div><div class="gallery">${galleryHTML(day)}</div></section>`}</div>`;
   }
   function galleryHTML(day) {
     return state.days[day].photos.map(p => `<div class="photo"><button class="photo-open" data-photo="${esc(p.id)}" aria-label="查看${esc(p.caption || '地图截图')}"><img src="${p.src}" alt="${esc(p.caption || '上传的地图截图或现场照片')}" loading="lazy"></button><button class="photo-remove" data-remove="${esc(p.id)}" aria-label="删除${esc(p.caption || '这张图片')}">×</button><input data-caption="${esc(p.id)}" value="${esc(p.caption)}" maxlength="300" placeholder="为图片添加说明" aria-label="图片说明"></div>`).join('');
@@ -89,7 +106,6 @@
     $$('.day-tabs button').forEach(b => { const active = b.dataset.day === day; b.setAttribute('aria-selected', active); b.tabIndex = active ? 0 : -1; });
     $('#day-panel').setAttribute('aria-labelledby', `tab-${day}`);
     $('#day-panel').innerHTML = dayHTML(day);
-    if (window.EMBEDDED_MAP) $$('.map-preview img').forEach(img => { img.src = window.EMBEDDED_MAP; });
     if (updateHash) history.replaceState(null, '', `#day-${day}`);
   }
   function openImage(src, caption) {
@@ -135,14 +151,16 @@
       if ($('#bundled-source')) {
         html = $('#bundled-source').textContent;
       } else {
-        const paths = ['index.html','styles.css','data.js','app.js','assets/maps/guide-darkmap.jpg'];
-        const responses = await Promise.all(paths.map(p => fetch(new URL(p, location.href))));
-        if (responses.some(r => !r.ok)) throw new Error('页面文件读取失败，请联网后重试');
-        const [template, css, data, app, map] = await Promise.all(responses.map((r,i) => i === 4 ? r.blob().then(toDataURL) : r.text()));
+        const imgPaths=TRIP.plans.flatMap(p=>p.images);
+        const paths=['index.html','styles.css','data.js','app.js',...imgPaths];
+        const responses=await Promise.all(paths.map(p=>fetch(new URL(p,location.href))));
+        if(responses.some(r=>!r.ok)) throw new Error('文件读取失败，请联网后重试');
+        const [template,css,data,app,...pictures]=await Promise.all(responses.map((r,i)=>i<4?r.text():r.blob().then(toDataURL)));
+        const maps=Object.fromEntries(imgPaths.map((path,i)=>[path,pictures[i]]));
         html = template.replace('<link rel="stylesheet" href="styles.css">', () => `<style>${css}</style>`)
           .replace('<script src="data.js" defer></script>', () => `<script>${data.replace(/<\/script/gi,'<\\/script')}</script>`)
-          .replace('<script src="app.js" defer></script>', '')
-          .replace('</body>', () => `<script>window.EMBEDDED_MAP=${JSON.stringify(map)};</script><script>${app.replace(/<\/script/gi,'<\\/script')}</script></body>`);
+          .replace('  <script src="app.js" defer></script>', '')
+          .replace('</body>', () => `<script>window.EMBEDDED_MAPS=${JSON.stringify(maps)};</script><script>${app.replace(/<\/script/gi,'<\\/script')}</script></body>`);
         html = html.replace('href="青海双子座流星雨拍摄计划_2026-12-12至15.md"', 'href="https://github.com/5J-5J/geminids-qinghai-2026/blob/main/青海双子座流星雨拍摄计划_2026-12-12至15.md"');
       }
       // Keep a pristine template so an offline copy can be exported again without nested snapshots.
@@ -157,9 +175,8 @@
   function preparePrint() {
     if ($('#print-all-days')) return;
     const section = document.createElement('section'); section.id = 'print-all-days';
-    section.innerHTML = DAYS.map(d => `<article class="print-day"><h2 class="print-date">2026 年 12 月 ${d} 日 · 青海双子座流星计划</h2>${dayHTML(d,true)}${state.days[d].notes ? `<p class="footnote">当天备注：${esc(state.days[d].notes)}</p>` : ''}</article>`).join('');
+    section.innerHTML = DAYS.map(d => `<article class="print-day"><h2 class="print-date">2026 年 12 月 ${d} 日 · ${esc(selected().title)}</h2>${dayHTML(d,true)}${state.days[d].notes ? `<p class="footnote">当天备注：${esc(state.days[d].notes)}</p>` : ''}</article>`).join('');
     $('#itinerary').after(section);
-    if (window.EMBEDDED_MAP) $$('.map-preview img', section).forEach(img => { img.src = window.EMBEDDED_MAP; });
   }
   async function init() {
     let seedState;
@@ -169,8 +186,17 @@
     // Export templates are text, never evaluated. Parse the embedded JSON string only once.
     const bundled = $('#bundled-source');
     if (bundled) { try { bundled.textContent = JSON.parse(bundled.textContent); } catch { bundled.remove(); } }
-    renderDay(currentDay);
-    $('#plan-options').innerHTML = TRIP.plans.map((p,i) => `<details class="plan-option" ${i === 0 ? 'open' : ''}><summary><span class="plan-letter">${p.id}</span><b>${p.title}</b><small>${p.label}</small></summary><p>${p.text}</p></details>`).join('');
+    const requested=new URLSearchParams(location.search).get('plan');
+    if(TRIP.plans.some(p=>p.id===requested)) state.activePlan=requested;
+    renderPlan(); renderDay(currentDay);
+    $('#plan-picker').addEventListener('click',e=>{
+      const b=e.target.closest('[data-plan]');if(!b || b.dataset.plan===selected().id)return;
+      state.activePlan=b.dataset.plan;renderPlan();renderDay(currentDay);saveNow();
+      if(location.protocol!=='file:'){const url=new URL(location.href);url.searchParams.set('plan',state.activePlan);history.replaceState(null,'',url);}
+    });
+    $('#plan-brief').addEventListener('click',e=>{
+      const b=e.target.closest('[data-map-path]');if(b)openImage(asset(b.dataset.mapPath),b.querySelector('img').alt);
+    });
     $$('.day-tabs button').forEach(button => {
       button.addEventListener('click', () => renderDay(button.dataset.day,true));
       button.addEventListener('keydown', e => {
@@ -184,7 +210,7 @@
     $('#day-panel').addEventListener('input', event => {
       const el = event.target, record = state.days[currentDay];
       if (el.dataset.field) record[el.dataset.field] = el.value;
-      else if (el.dataset.check !== undefined) record.checks[Number(el.dataset.check)] = el.checked;
+      else if (el.dataset.check !== undefined) { record.planChecks ||= {}; record.planChecks[selected().id] ||= [false,false,false,false]; record.planChecks[selected().id][Number(el.dataset.check)] = el.checked; }
       else if (el.dataset.caption) { const photo = record.photos.find(p => p.id === el.dataset.caption); if (photo) photo.caption = el.value; }
       else return;
       scheduleSave();
@@ -209,8 +235,6 @@
       if (added) toast(`已添加 ${added} 张图片${saved ? '并保存' : '，请立即导出备份'}`);
     });
     $('#day-panel').addEventListener('click', async event => {
-      const map = event.target.closest('[data-map]');
-      if (map) { openImage(window.EMBEDDED_MAP || 'assets/maps/guide-darkmap.jpg','天文通「光污染·2025」· 贵德北侧查询点 SQM 21.69 · 2026-12-11 截图 · 非实时地图'); return; }
       const open = event.target.closest('[data-photo]'), remove = event.target.closest('[data-remove]');
       const day = currentDay;
       if (open) { const p = state.days[day].photos.find(p => p.id === open.dataset.photo); if (p) openImage(p.src,p.caption || '地图截图 / 现场照片'); }
@@ -230,7 +254,7 @@
         if (file.size > MAX_BACKUP) throw new Error('备份文件超过 40MB');
         importCandidate = validateState(JSON.parse(await file.text()));
         if (await confirmAction('替换当前四天记录？','将导入备份中的备注、勾选与图片，并替换本浏览器当前记录。建议先取消并导出当前备份。')) {
-          state = importCandidate; const saved = await saveNow(); renderDay(currentDay);
+          state = importCandidate; const saved = await saveNow(); renderPlan(); renderDay(currentDay);
           toast(saved ? '四天记录已导入并保存' : '记录已导入，但本地保存失败，请保留原备份');
         }
       } catch (error) { toast(error instanceof SyntaxError ? '无法读取 JSON，请选择原始导出文件' : error.message); }
