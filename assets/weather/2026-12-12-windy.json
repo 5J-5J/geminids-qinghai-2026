@@ -1,0 +1,772 @@
+{
+  "checked": "2026-12-12 凌晨 03 时段，北京时间",
+  "scope": "Windy 公共交互地图开关指定的模式及图层，以实际返回的地图时间标记为准。相对时间链接下次打开会更新。不是卫星实况。",
+  "windy": [
+    {
+      "site": "xn",
+      "lat": 36.62,
+      "lon": 101.78,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 99,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=36.62&lon=101.78&detailLat=36.62&detailLon=101.78&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "xn",
+      "lat": 36.62,
+      "lon": 101.78,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 99,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=36.62&lon=101.78&detailLat=36.62&detailLon=101.78&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "tj",
+      "lat": 37.3,
+      "lon": 99.02,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 98,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=37.3&lon=99.02&detailLat=37.3&detailLon=99.02&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "tj",
+      "lat": 37.3,
+      "lon": 99.02,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 45,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=37.3&lon=99.02&detailLat=37.3&detailLon=99.02&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "lz",
+      "lat": 39.04,
+      "lon": 100.04,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 7,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=39.04&lon=100.04&detailLat=39.04&detailLon=100.04&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "lz",
+      "lat": 39.04,
+      "lon": 100.04,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 49,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=39.04&lon=100.04&detailLat=39.04&detailLon=100.04&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "jq",
+      "lat": 39.74,
+      "lon": 98.52,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 6,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=39.74&lon=98.52&detailLat=39.74&detailLon=98.52&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "jq",
+      "lat": 39.74,
+      "lon": 98.52,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 49,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=39.74&lon=98.52&detailLat=39.74&detailLon=98.52&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "jinta",
+      "lat": 39.99,
+      "lon": 98.9,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 38,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=39.99&lon=98.9&detailLat=39.99&detailLon=98.9&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "jinta",
+      "lat": 39.99,
+      "lon": 98.9,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 41,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=39.99&lon=98.9&detailLat=39.99&detailLon=98.9&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "ej",
+      "lat": 41.94,
+      "lon": 101.01,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 3,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=41.94&lon=101.01&detailLat=41.94&detailLon=101.01&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "ej",
+      "lat": 41.94,
+      "lon": 101.01,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 1,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=41.94&lon=101.01&detailLat=41.94&detailLon=101.01&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "hj",
+      "lat": 39.89,
+      "lon": 108.68,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 94,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=39.89&lon=108.68&detailLat=39.89&detailLon=108.68&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "hj",
+      "lat": 39.89,
+      "lon": 108.68,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 42,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=39.89&lon=108.68&detailLat=39.89&detailLon=108.68&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "uc",
+      "lat": 41.42,
+      "lon": 113.2,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 95,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=41.42&lon=113.2&detailLat=41.42&detailLon=113.2&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "uc",
+      "lat": 41.42,
+      "lon": 113.2,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 61,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=41.42&lon=113.2&detailLat=41.42&detailLon=113.2&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "km",
+      "lat": 24.69,
+      "lon": 103.34,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 0,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=24.69&lon=103.34&detailLat=24.69&detailLon=103.34&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "km",
+      "lat": 24.69,
+      "lon": 103.34,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 0,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=24.69&lon=103.34&detailLat=24.69&detailLon=103.34&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "ej",
+      "lat": 41.94,
+      "lon": 101.01,
+      "model_requested": "ecmwf",
+      "layer": "hclouds",
+      "percent": 12,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=hclouds&product=ecmwf&lat=41.94&lon=101.01&detailLat=41.94&detailLon=101.01&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "ej",
+      "lat": 41.94,
+      "lon": 101.01,
+      "model_requested": "ecmwf",
+      "layer": "mclouds",
+      "percent": 0,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=mclouds&product=ecmwf&lat=41.94&lon=101.01&detailLat=41.94&detailLon=101.01&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "ej",
+      "lat": 41.94,
+      "lon": 101.01,
+      "model_requested": "ecmwf",
+      "layer": "lclouds",
+      "percent": 0,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=lclouds&product=ecmwf&lat=41.94&lon=101.01&detailLat=41.94&detailLon=101.01&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "ej",
+      "lat": 41.94,
+      "lon": 101.01,
+      "model_requested": "gfs",
+      "layer": "mclouds",
+      "percent": 0,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=mclouds&product=gfs&lat=41.94&lon=101.01&detailLat=41.94&detailLon=101.01&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "town",
+      "lat": 41.96,
+      "lon": 101.07,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 3,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=41.96&lon=101.07&detailLat=41.96&detailLon=101.07&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "town",
+      "lat": 41.96,
+      "lon": 101.07,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 1,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=41.96&lon=101.07&detailLat=41.96&detailLon=101.07&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "south",
+      "lat": 41.6,
+      "lon": 100.99,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 0,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=41.6&lon=100.99&detailLat=41.6&detailLon=100.99&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "corr",
+      "lat": 40.82,
+      "lon": 99.68,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 72,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=40.82&lon=99.68&detailLat=40.82&detailLon=99.68&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "corr",
+      "lat": 40.82,
+      "lon": 99.68,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 4,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=40.82&lon=99.68&detailLat=40.82&detailLon=99.68&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "ay",
+      "lat": 39.24,
+      "lon": 101.64,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 40,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=39.24&lon=101.64&detailLat=39.24&detailLon=101.64&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "zb",
+      "lat": 41.22,
+      "lon": 114.6,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 99,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=41.22&lon=114.6&detailLat=41.22&detailLon=114.6&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "zb",
+      "lat": 41.22,
+      "lon": 114.6,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 70,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=41.22&lon=114.6&detailLat=41.22&detailLon=114.6&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "tp",
+      "lat": 41.84,
+      "lon": 115.2,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 86,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=41.84&lon=115.2&detailLat=41.84&detailLon=115.2&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "tp",
+      "lat": 41.84,
+      "lon": 115.2,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 96,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=41.84&lon=115.2&detailLat=41.84&detailLon=115.2&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "dl",
+      "lat": 42.2,
+      "lon": 116.43,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 81,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=42.2&lon=116.43&detailLat=42.2&detailLon=116.43&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "dl",
+      "lat": 42.2,
+      "lon": 116.43,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 96,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=42.2&lon=116.43&detailLat=42.2&detailLon=116.43&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "fy",
+      "lat": 41.55,
+      "lon": 116.44,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 89,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=41.55&lon=116.44&detailLat=41.55&detailLon=116.44&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "fy",
+      "lat": 41.55,
+      "lon": 116.44,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 34,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=41.55&lon=116.44&detailLat=41.55&detailLon=116.44&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "menyuan",
+      "lat": 37.38,
+      "lon": 101.62,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 99,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=37.38&lon=101.62&detailLat=37.38&detailLon=101.62&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "menyuan",
+      "lat": 37.38,
+      "lon": 101.62,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 99,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=37.38&lon=101.62&detailLat=37.38&detailLon=101.62&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "qilian",
+      "lat": 38.18,
+      "lon": 100.24,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 78,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=38.18&lon=100.24&detailLat=38.18&detailLon=100.24&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "qilian",
+      "lat": 38.18,
+      "lon": 100.24,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 80,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=38.18&lon=100.24&detailLat=38.18&detailLon=100.24&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "minle",
+      "lat": 38.4,
+      "lon": 100.81,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 39,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=38.4&lon=100.81&detailLat=38.4&detailLon=100.81&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "minle",
+      "lat": 38.4,
+      "lon": 100.81,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 69,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=38.4&lon=100.81&detailLat=38.4&detailLon=100.81&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "shandan",
+      "lat": 38.79,
+      "lon": 101.07,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 15,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=38.79&lon=101.07&detailLat=38.79&detailLon=101.07&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "shandan",
+      "lat": 38.79,
+      "lon": 101.07,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 41,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=38.79&lon=101.07&detailLat=38.79&detailLon=101.07&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "gaotai",
+      "lat": 39.37,
+      "lon": 99.8,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 8,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=39.37&lon=99.8&detailLat=39.37&detailLon=99.8&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "gaotai",
+      "lat": 39.37,
+      "lon": 99.8,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 40,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=39.37&lon=99.8&detailLat=39.37&detailLon=99.8&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "sunanz",
+      "lat": 38.85,
+      "lon": 99.62,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 10,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=38.85&lon=99.62&detailLat=38.85&detailLon=99.62&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "chaka",
+      "lat": 36.79,
+      "lon": 99.08,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 45,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=36.79&lon=99.08&detailLat=36.79&detailLon=99.08&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "wulan",
+      "lat": 36.93,
+      "lon": 98.48,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 25,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=36.93&lon=98.48&detailLat=36.93&detailLon=98.48&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "wulan",
+      "lat": 36.93,
+      "lon": 98.48,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 77,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=36.93&lon=98.48&detailLat=36.93&detailLon=98.48&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "delhi",
+      "lat": 37.37,
+      "lon": 97.37,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 67,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=37.37&lon=97.37&detailLat=37.37&detailLon=97.37&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "delhi",
+      "lat": 37.37,
+      "lon": 97.37,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 30,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=37.37&lon=97.37&detailLat=37.37&detailLon=97.37&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "haiyan",
+      "lat": 36.9,
+      "lon": 101,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 98,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=36.9&lon=101&detailLat=36.9&detailLon=101&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "haiyan",
+      "lat": 36.9,
+      "lon": 101,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 99,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=36.9&lon=101&detailLat=36.9&detailLon=101&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "alazuo",
+      "lat": 38.86,
+      "lon": 105.67,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 54,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=38.86&lon=105.67&detailLat=38.86&detailLon=105.67&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "alazuo",
+      "lat": 38.86,
+      "lon": 105.67,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 16,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=38.86&lon=105.67&detailLat=38.86&detailLon=105.67&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "taigu",
+      "lat": 37.44,
+      "lon": 112.57,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 46,
+      "display_time": "Sunday 13 - 3:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=37.44&lon=112.57&detailLat=37.44&detailLon=112.57&marker=true&calendar=24&showProductInfo=true"
+    },
+    {
+      "site": "xn",
+      "lat": 36.62,
+      "lon": 101.78,
+      "model_requested": "ecmwf",
+      "layer": "clouds",
+      "percent": 52,
+      "display_time": "Saturday 12 - 15:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=ecmwf&lat=36.62&lon=101.78&detailLat=36.62&detailLon=101.78&marker=true&calendar=12&showProductInfo=true"
+    },
+    {
+      "site": "xn",
+      "lat": 36.62,
+      "lon": 101.78,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 96,
+      "display_time": "Saturday 12 - 15:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=36.62&lon=101.78&detailLat=36.62&detailLon=101.78&marker=true&calendar=12&showProductInfo=true"
+    },
+    {
+      "site": "corr",
+      "lat": 40.82,
+      "lon": 99.68,
+      "model_requested": "gfs",
+      "layer": "clouds",
+      "percent": 1,
+      "display_time": "Saturday 12 - 15:00",
+      "url": "https://embed.windy.com/embed.html?type=map&location=coordinates&zoom=7&level=surface&overlay=clouds&product=gfs&lat=40.82&lon=99.68&detailLat=40.82&detailLon=99.68&marker=true&calendar=12&showProductInfo=true"
+    }
+  ],
+  "clearoutside": {
+    "额济纳": {
+      "sqm": 21.83,
+      "moonset_Beijing": {
+        "12": "20:25",
+        "13": "21:29",
+        "14": "22:32",
+        "15": "23:35",
+        "16": "00:38",
+        "17": "01:44",
+        "18": "02:52"
+      },
+      "cloud_pct": {
+        "12": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "13": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "14": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "丰宁主点": {
+      "sqm": 21.98,
+      "moonset_Beijing": {
+        "12": "19:22",
+        "13": "20:25",
+        "14": "21:28",
+        "15": "22:31",
+        "16": "23:34",
+        "17": "00:39",
+        "18": "01:46"
+      },
+      "cloud_pct": {
+        "12": [
+          58,
+          88,
+          74,
+          57,
+          17,
+          14
+        ],
+        "13": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "14": [
+          0,
+          0,
+          2,
+          4,
+          7,
+          22
+        ]
+      }
+    },
+    "丰宁东侧对照": {
+      "sqm": 21.99,
+      "moonset_Beijing": {
+        "12": "19:21",
+        "13": "20:24",
+        "14": "21:27",
+        "15": "22:30",
+        "16": "23:33",
+        "17": "00:38",
+        "18": "01:45"
+      },
+      "cloud_pct": {
+        "12": [
+          47,
+          85,
+          75,
+          34,
+          11,
+          3
+        ],
+        "13": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "14": [
+          0,
+          0,
+          1,
+          3,
+          4,
+          18
+        ]
+      }
+    }
+  },
+  "sample_hours_Beijing": [
+    "21:00",
+    "22:00",
+    "23:00",
+    "次日 00:00",
+    "次日 01:00",
+    "次日 02:00"
+  ],
+  "official": {
+    "丰宁": {
+      "12": [
+        "多云",
+        "多云"
+      ],
+      "13": [
+        "多云",
+        "晴"
+      ],
+      "14": [
+        "晴",
+        "晴"
+      ],
+      "15": [
+        "多云",
+        "阴"
+      ]
+    },
+    "额济纳": {
+      "12": [
+        "晴",
+        "晴"
+      ],
+      "13": [
+        "多云",
+        "多云"
+      ],
+      "14": [
+        "多云",
+        "小雪"
+      ],
+      "15": [
+        "阴",
+        "阴"
+      ]
+    }
+  },
+  "road_km": {
+    "e": 395.08029999999997,
+    "f": 238.8818
+  }
+}

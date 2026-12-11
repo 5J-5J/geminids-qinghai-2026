@@ -152,7 +152,7 @@
       if ($('#bundled-source')) {
         html = $('#bundled-source').textContent;
       } else {
-        const imgPaths=[OVERVIEW,...TRIP.plans.flatMap(p=>p.images)];
+        const imgPaths=[OVERVIEW,'windy.html',...TRIP.plans.flatMap(p=>p.images)];
         const paths=['index.html','styles.css','data.js','app.js',...imgPaths];
         const responses=await Promise.all(paths.map(p=>fetch(new URL(p,location.href))));
         if(responses.some(r=>!r.ok)) throw new Error('文件读取失败，请联网后重试');
@@ -194,6 +194,11 @@
       const bytes=Uint8Array.from(atob(window.EMBEDDED_MAPS[OVERVIEW].split(',')[1]), c=>c.charCodeAt(0));
       $('#atlas-vector').href=URL.createObjectURL(new Blob([bytes],{type:'image/svg+xml'}));
       $$('.atlas-online').forEach(a=>a.hidden=true);
+    }
+    const windySupplement=window.EMBEDDED_MAPS?.['windy.html'];
+    if (windySupplement) {
+      const bytes=Uint8Array.from(atob(windySupplement.split(',')[1]),c=>c.charCodeAt(0));
+      $('#windy-picks').href=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}));
     }
     renderPlan(); renderDay(currentDay);
     $('#plan-picker').addEventListener('click',e=>{
